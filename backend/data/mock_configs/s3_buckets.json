@@ -1,0 +1,50 @@
+[
+  {
+    "id": "s3-001",
+    "type": "s3_bucket",
+    "name": "prod-database-backups",
+    "resource": "arn:aws:s3:::prod-database-backups",
+    "environment": "production",
+    "owner": "data-team",
+    "sensitivity": "critical",
+    "region": "us-east-1",
+    "public_access_blocked": false,
+    "versioning_enabled": false,
+    "encryption_enabled": false,
+    "acl": "public-read",
+    "contains_sensitive_data": true,
+    "data_tags": ["database-backups", "customer-pii", "financial"]
+  },
+  {
+    "id": "s3-002",
+    "type": "s3_bucket",
+    "name": "company-internal-docs",
+    "resource": "arn:aws:s3:::company-internal-docs",
+    "environment": "production",
+    "owner": "hr-team",
+    "sensitivity": "high",
+    "region": "us-west-2",
+    "public_access_blocked": false,
+    "versioning_enabled": true,
+    "encryption_enabled": false,
+    "acl": "public-read-write",
+    "contains_sensitive_data": true,
+    "data_tags": ["hr-records", "employee-data"]
+  },
+  {
+    "id": "s3-003",
+    "type": "s3_bucket",
+    "name": "static-website-assets",
+    "resource": "arn:aws:s3:::static-website-assets",
+    "environment": "production",
+    "owner": "frontend-team",
+    "sensitivity": "low",
+    "region": "us-east-1",
+    "public_access_blocked": false,
+    "versioning_enabled": true,
+    "encryption_enabled": true,
+    "acl": "public-read",
+    "contains_sensitive_data": false,
+    "data_tags": ["static-assets", "public-content"]
+  }
+]

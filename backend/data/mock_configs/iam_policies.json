@@ -1,0 +1,60 @@
+[
+  {
+    "id": "iam-001",
+    "type": "iam_policy",
+    "name": "AdminAccessPolicy",
+    "resource": "arn:aws:iam::123456789:policy/AdminAccessPolicy",
+    "environment": "production",
+    "owner": "devops-team",
+    "sensitivity": "critical",
+    "policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  {
+    "id": "iam-002",
+    "type": "iam_policy",
+    "name": "S3FullAccessPolicy",
+    "resource": "arn:aws:iam::123456789:policy/S3FullAccessPolicy",
+    "environment": "production",
+    "owner": "data-team",
+    "sensitivity": "high",
+    "policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "s3:*",
+          "Resource": "*",
+          "Principal": "*"
+        }
+      ]
+    }
+  },
+  {
+    "id": "iam-003",
+    "type": "iam_policy",
+    "name": "LeastPrivilegeReadOnly",
+    "resource": "arn:aws:iam::123456789:policy/ReadOnlyPolicy",
+    "environment": "development",
+    "owner": "app-team",
+    "sensitivity": "low",
+    "policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:ListBucket"],
+          "Resource": "arn:aws:s3:::my-app-bucket/*"
+        }
+      ]
+    }
+  }
+]

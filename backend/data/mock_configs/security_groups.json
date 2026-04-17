@@ -1,0 +1,46 @@
+[
+  {
+    "id": "sg-001",
+    "type": "security_group",
+    "name": "prod-web-server-sg",
+    "resource": "sg-0a1b2c3d4e5f",
+    "environment": "production",
+    "owner": "devops-team",
+    "sensitivity": "high",
+    "vpc_id": "vpc-12345",
+    "inbound_rules": [
+      {"port": 22, "protocol": "tcp", "source": "0.0.0.0/0", "description": "SSH access"},
+      {"port": 3306, "protocol": "tcp", "source": "0.0.0.0/0", "description": "MySQL"},
+      {"port": 80, "protocol": "tcp", "source": "0.0.0.0/0", "description": "HTTP"},
+      {"port": 443, "protocol": "tcp", "source": "0.0.0.0/0", "description": "HTTPS"}
+    ]
+  },
+  {
+    "id": "sg-002",
+    "type": "security_group",
+    "name": "prod-database-sg",
+    "resource": "sg-0f9e8d7c6b5a",
+    "environment": "production",
+    "owner": "dba-team",
+    "sensitivity": "critical",
+    "vpc_id": "vpc-12345",
+    "inbound_rules": [
+      {"port": 5432, "protocol": "tcp", "source": "0.0.0.0/0", "description": "PostgreSQL open to world"},
+      {"port": 6379, "protocol": "tcp", "source": "0.0.0.0/0", "description": "Redis open to world"}
+    ]
+  },
+  {
+    "id": "sg-003",
+    "type": "security_group",
+    "name": "dev-internal-sg",
+    "resource": "sg-0d1e2f3a4b5c",
+    "environment": "development",
+    "owner": "dev-team",
+    "sensitivity": "medium",
+    "vpc_id": "vpc-67890",
+    "inbound_rules": [
+      {"port": 22, "protocol": "tcp", "source": "10.0.0.0/8", "description": "SSH from internal only"},
+      {"port": 8080, "protocol": "tcp", "source": "10.0.0.0/8", "description": "App port internal"}
+    ]
+  }
+]
